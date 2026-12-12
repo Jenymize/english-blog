@@ -1,5 +1,5 @@
 // Offline: network first (4 s), then cache.
-const C = 'jeny-19163da0', PRE = ['./', 'index.html', 'ru.html', 'ny.html', 'photo.html', 'zavtra.html', 'icon.png', 'manifest.json'];
+const C = 'jeny-e1325441', PRE = ['./', 'index.html', 'ru.html', 'ny.html', 'photo.html', 'zavtra.html', 'icon.png', 'manifest.json'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => Promise.all(PRE.map(u => c.add(u).catch(() => {}))))) });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C && k.startsWith('jeny-')).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
